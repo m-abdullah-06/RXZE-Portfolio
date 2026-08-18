@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import type React from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import clsx from "clsx";
 
@@ -8,7 +9,7 @@ interface MagneticButtonProps {
   children: React.ReactNode;
   className?: string;
   href?: string;
-  onClick?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   strength?: number;
   bare?: boolean;
 }

@@ -40,10 +40,15 @@ export default function SmoothScroll({
       const hash = window.location.hash;
       setTimeout(() => {
         const target = document.querySelector(hash);
-        if (target) {
+        if (target instanceof HTMLElement) {
           lenis.scrollTo(target, { offset: -80 });
           try {
             history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (e) {}
+        } else if (target) {
+          // fallback for non-HTMLElement nodes
+          try {
+            (target as Element).scrollIntoView({ behavior: "smooth" });
           } catch (e) {}
         }
       }, 120);
@@ -55,8 +60,12 @@ export default function SmoothScroll({
       if (marker) {
         setTimeout(() => {
           const target = document.querySelector(marker);
-          if (target) {
+          if (target instanceof HTMLElement) {
             lenis.scrollTo(target, { offset: -80 });
+          } else if (target) {
+            try {
+              (target as Element).scrollIntoView({ behavior: "smooth" });
+            } catch (e) {}
           }
           try {
             sessionStorage.removeItem("scrollTo");
