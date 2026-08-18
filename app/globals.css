@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "@fontsource/bricolage-grotesque/400.css";
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* ============================================================
+   ORBIT — design tokens
+   Light: warm paper / Dark: deep graphite
+   Signature accent: electric cobalt
+   ============================================================ */
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f0efe9;
+  --surface-2: #e7e5dd;
+  --ink: #0e0e0d;
+  --ink-muted: #63625b;
+  --border: #dedcd2;
+  --accent: #2f5dff;
+  --accent-ink: #ffffff;
+  --cursor-mix: difference;
+  --cursor-ring: rgba(0,0,0,0.6);
+  --cursor-dot: var(--accent);
+  --cursor-outline: rgba(0,0,0,0.6);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.dark {
+  --bg: #0b0b0c;
+  --surface: #161615;
+  --surface-2: #1f1f1d;
+  --ink: #f3f2ed;
+  --ink-muted: #94938b;
+  --border: #2a2a27;
+  --accent: #6d8cff;
+  --accent-ink: #0b0b0c;
+  --cursor-mix: difference;
+  --cursor-ring: rgba(255,255,255,0.9);
+  --cursor-dot: var(--accent);
+  --cursor-outline: rgba(255,255,255,0.85);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Hide native cursor only once custom cursor is confirmed active (desktop, fine pointer) */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button {
+  cursor: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Force consistent Services section coloring regardless of global theme */
+.services-locked {
+  --ink: #f3f2ed; /* keep headings light */
+  --ink-muted: rgba(243,242,237,0.78);
+  --border: rgba(243,242,237,0.12);
+}
+
+.services-locked .text-ink {
+  color: var(--ink) !important;
+}
+.services-locked .text-ink-muted {
+  color: var(--ink-muted) !important;
+}
+.services-locked .border-border {
+  border-color: var(--border) !important;
+}
+.services-locked .rounded-full.border {
+  border-color: var(--border) !important;
+}
+
+/* Keyboard focus is always visible, cursor or not */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Reduced motion: kill everything decorative */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Marquee for the numbered services strip */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+}
